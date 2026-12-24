@@ -226,4 +226,3 @@ input conditions.
 -   Project: ARM BASED REAL TIME AUTOMATIVE DIGITAL INSTRUMENT CLUSTER 
 -   Platform: ARM7 / LPC2129
 -   Communication: CAN1 and UART0
--   Status: Docum
