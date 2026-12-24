@@ -1,6 +1,6 @@
 # ARM-BASED-REAL-TIME-AUTOMATIVE-DIGITAL-INSTRUMENT-CLUSTER
-LPC2129 based CAN1 instrument cluster
-1. Project Overview
+# LPC2129 based CAN1 instrument cluster
+# 1. Project Overview
 
 This project demonstrates communication between two LPC2129
 microcontroller nodes using the CAN (Controller Area Network) protocol.
@@ -15,7 +15,7 @@ microcontroller nodes using the CAN (Controller Area Network) protocol.
 The supplied p1.ini file contains a Proteus-style virtual panel
 configuration with buttons that transmit CAN messages.
 
-2. Main Features
+# 2. Main Features
 
 -   ADC-based temperature and speed measurement.
 -   Ultrasonic-sensor-based fuel-level measurement.
@@ -25,7 +25,7 @@ configuration with buttons that transmit CAN messages.
 -   UART0 serial output at 9600 baud.
 -   Timer1 interrupt used to control periodic sensor-data display.
 
-3. Hardware and Software
+# 3. Hardware and Software
 
 Hardware indicated by the source code
 
@@ -44,7 +44,7 @@ Hardware indicated by the source code
   the exact sensor models. Confirm the board pinout and sensor interface
   before wiring real hardware.
 
-Software
+# Software
 
 -   An ARM7/LPC2129-compatible C toolchain and device headers.
 -   A simulator or hardware-debugging environment that supports the
@@ -53,10 +53,10 @@ Software
 -   The supplied p1.ini virtual-panel configuration, if using the
     matching simulation environment.
 
-4. Project File Structure
+# 4. Project File Structure
 
   -----------------------------------------------------------------------
-  File                                Purpose
+ # File                                Purpose
   ----------------------------------- -----------------------------------
   main_tx.c                           Transmitter application;
                                       initializes peripherals, reads
@@ -107,9 +107,9 @@ Keep the two header files associated with their respective transmitter
 and receiver source sets. Do not replace one with the other without
 checking the declarations required by each application.
 
-5. System Operation
+# 5. System Operation
 
-Transmitter node
+# Transmitter node
 
 1.  Initializes CAN1 and ADC.
 2.  Configures the external interrupts.
@@ -123,7 +123,7 @@ Transmitter node
 9.  When an external interrupt occurs, toggles the corresponding status
     and sends a one-byte status message with identifier 0x123.
 
-Receiver node
+# Receiver node
 
 1.  Initializes Timer1, CAN1, the CAN receive interrupt, and UART0 at
     9600 baud.
@@ -137,13 +137,13 @@ Receiver node
 
 6. CAN Message Format
 
-The application uses two CAN identifiers:
+# The application uses two CAN identifiers:
 
   -----------------------------------------------------------------------
-  CAN ID            Direction         Meaning           Data
+ # CAN ID            Direction         Meaning           Data
   ----------------- ----------------- ----------------- -----------------
-  0x123             Transmitter to    External-input    One status byte
-                    receiver          status            in byteA
+#  0x123             Transmitter to    External-input    One status byte
+ #                   receiver          status            in byteA
 
   0x143             Transmitter to    Sensor readings   byteA contains
                     receiver                            speed and
@@ -152,9 +152,9 @@ The application uses two CAN identifiers:
                                                         fuel
   -----------------------------------------------------------------------
 
-Status codes for CAN ID 0x123
+# Status codes for CAN ID 0x123
 
-  Status byte   Receiver action
+#  Status byte   Receiver action
   ------------- -----------------
   0x10          Turn LED1 on
   0x11          Turn LED1 off
@@ -172,7 +172,7 @@ The receiver extracts the upper 16 bits of byteA as speed and the lower
 16 bits as temperature. It divides both accumulated readings by 30
 before displaying them.
 
-7. Running the Project
+# 7. Running the Project
 
 1.  Create separate transmitter and receiver projects in the
     LPC2129-compatible development environment.
@@ -204,7 +204,7 @@ The supplied p1.ini can be used with its intended virtual-panel
 environment for button-based CAN tests. Check that the panel and
 receiver use matching CAN identifiers before relying on those tests.
 
-8. Important Checks and Current Source-Code Notes
+# 8. Important Checks and Current Source-Code Notes
 
 -   Virtual-panel CAN ID mismatch: p1.ini sends button messages using
     CAN ID 0x501 for buttons 1–6, while main_rx.c handles external-input
@@ -235,7 +235,7 @@ receiver use matching CAN identifiers before relying on those tests.
 These notes describe issues or assumptions visible in the supplied
 source files; they are not claims that the hardware has been tested.
 
-9. Expected Output
+# 9. Expected Output
 
 When the nodes and peripherals are configured correctly:
 
@@ -249,21 +249,20 @@ When the nodes and peripherals are configured correctly:
 Exact displayed values depend on sensor calibration, wiring, and the
 input conditions.
 
-10. Future Improvements
+# 10. Future Improvements
 
 -   Add sensor calibration and filtering.
 -   Convert the fuel measurement into a percentage using the actual tank
     dimensions.
--   Add timeout handling for missing ultrasonic echo pulses.
 -   Validate CAN message identifiers, DLC values, and payload ranges.
 -   Make the virtual-panel CAN identifiers consistent with the receiver
     application.
 -   Add a circuit diagram, board pin mapping, and test photographs to
     the project documentation.
 
-11. Author / Project Information
+# 11. Author / Project Information
 
--   Project: LPC2129 CAN-Based Vehicle Monitoring and Control System
+-   Project: ARM BASED REAL TIME AUTOMATIVE DIGITAL INSTRUMENT CLUSTER 
 -   Platform: ARM7 / LPC2129
 -   Communication: CAN1 and UART0
 -   Status: Docum
