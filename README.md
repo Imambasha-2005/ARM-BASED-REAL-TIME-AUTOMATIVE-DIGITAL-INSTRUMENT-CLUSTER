@@ -142,10 +142,10 @@ checking the declarations required by each application.
   -----------------------------------------------------------------------
  # CAN ID            Direction         Meaning           Data
   ----------------- ----------------- ----------------- -----------------
-#  0x123             Transmitter to    External-input    One status byte
- #                   receiver          status            in byteA
-
-  0x143             Transmitter to    Sensor readings   byteA contains
+    0x123             Transmitter to    External-input    One status byte
+                    receiver          status            in byteA
+                    
+    0x143             Transmitter to    Sensor readings   byteA contains
                     receiver                            speed and
                                                         temperature;
                                                         byteB contains
