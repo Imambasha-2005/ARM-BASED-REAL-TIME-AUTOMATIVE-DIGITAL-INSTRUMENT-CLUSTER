@@ -204,38 +204,9 @@ The supplied p1.ini can be used with its intended virtual-panel
 environment for button-based CAN tests. Check that the panel and
 receiver use matching CAN identifiers before relying on those tests.
 
-# 8. Important Checks and Current Source-Code Notes
 
--   Virtual-panel CAN ID mismatch: p1.ini sends button messages using
-    CAN ID 0x501 for buttons 1–6, while main_rx.c handles external-input
-    status messages only when the CAN ID is 0x123. Those panel messages
-    will therefore not trigger the LED-handling cases in the supplied
-    receiver code unless the identifiers or receiver handling are made
-    consistent.
--   Button 7 test message: p1.ini sends CAN ID 0x143, which is the
-    sensor-data ID handled by the receiver. Its test payload is not the
-    same as a verified live sensor reading.
--   CAN pin configuration: The transmitter and receiver driver comments
-    describe P0.25 differently. Verify the LPC2129 CAN1 pin multiplexing
-    and the actual board wiring against the device datasheet and board
-    schematic.
--   Sensor calibration: The temperature and speed calculations use fixed
-    scaling assumptions in sensors_tx.c. Calibrate them for the actual
-    sensor and circuit.
--   Fuel calculation: The current fuel_read() implementation converts
-    the ultrasonic distance into 100 - distance (after its distance
-    check). Verify that this matches the tank dimensions and desired
-    percentage calculation.
--   ADC setup: adc_init() is called from the sensor-reading functions as
-    well as from the transmitter main program. This is how the supplied
-    code is currently organized; it can be reviewed during optimization.
--   Toolchain compatibility: uart0_float() uses sprintf(). Ensure the
-    required standard I/O support is enabled in the selected toolchain.
 
-These notes describe issues or assumptions visible in the supplied
-source files; they are not claims that the hardware has been tested.
-
-# 9. Expected Output
+# 8. Expected Output
 
 When the nodes and peripherals are configured correctly:
 
@@ -249,18 +220,8 @@ When the nodes and peripherals are configured correctly:
 Exact displayed values depend on sensor calibration, wiring, and the
 input conditions.
 
-# 10. Future Improvements
 
--   Add sensor calibration and filtering.
--   Convert the fuel measurement into a percentage using the actual tank
-    dimensions.
--   Validate CAN message identifiers, DLC values, and payload ranges.
--   Make the virtual-panel CAN identifiers consistent with the receiver
-    application.
--   Add a circuit diagram, board pin mapping, and test photographs to
-    the project documentation.
-
-# 11. Author / Project Information
+#  Author / Project Information
 
 -   Project: ARM BASED REAL TIME AUTOMATIVE DIGITAL INSTRUMENT CLUSTER 
 -   Platform: ARM7 / LPC2129
