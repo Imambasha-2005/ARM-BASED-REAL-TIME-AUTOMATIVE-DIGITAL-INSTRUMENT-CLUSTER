@@ -140,7 +140,7 @@ checking the declarations required by each application.
 # The application uses two CAN identifiers:
 
   -----------------------------------------------------------------------
- # CAN ID            Direction         Meaning           Data
+    CAN ID            Direction         Meaning           Data
   ----------------- ----------------- ----------------- -----------------
     0x123             Transmitter to    External-input    One status byte
                     receiver          status            in byteA
